@@ -170,6 +170,7 @@ for (const group of colorColumns) {
     button.dataset.color = color;
     button.textContent = color;
     button.style.backgroundColor = color;
+    button.setAttribute("aria-pressed", "false");
 
     column.appendChild(button);
   }
@@ -181,6 +182,16 @@ colorGrid.addEventListener("click", (event) => {
   const selectedButton  = event.target.closest(".color-box");
 
   if (!selectedButton || !colorGrid.contains(selectedButton)) return;
+
+  const previousButton = colorGrid.querySelector(".color-box.selected");
+
+  if (previousButton) {
+    previousButton.classList.remove("selected");
+    previousButton.setAttribute("aria-pressed", "false");
+  }
+
+  selectedButton.classList.add("selected");
+  selectedButton.setAttribute("aria-pressed", "true");
 
   mainObject.style.backgroundColor = selectedButton.dataset.color;
 });

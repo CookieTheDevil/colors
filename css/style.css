@@ -41,11 +41,11 @@ h1 {
 
 #color-grid {
   display: grid;
-  grid-template-columns: repeat(7, minmax(250px, 1fr));
+  grid-template-columns: repeat(7, minmax(160px, 1fr));
   gap: 12px;
  
   width: max-content;
-  min-width: min(1200px, 100%);
+  min-width: 100%;
   margin-inline: auto;
   padding-inline: 12px;
 }
@@ -72,11 +72,16 @@ h1 {
   padding: 12px;
 
   cursor: pointer; 
+  font: inherit;
+  font-weight: 400;
 
-  /*To Be Used Later*/
   transition:
     transform 0.15s ease,
     box-shadow 0.15s ease;
+}
+
+.color-box.selected {
+  font-weight: 700;
 }
 
 .color-box:hover {
@@ -89,12 +94,14 @@ h1 {
   outline-offset: 3px;
 }
 
-/*Variables to be finetuned on mobile testing*/
-@media only screen and (max-width: 500px) {
+@media (max-width: 500px) {
+  #color-grid {
+    grid-template-columns: repeat(7, 140px);
+  }
+
   .color-box {
-    min-height: 70px;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
+    min-width: 140px;
+    min-height: 60px;
+    padding: 8px;
   }
 }
