@@ -1,6 +1,14 @@
 /*TODO: Divide into multiple files for better organization */
-:root {
-    --ubuntu-font: "Ubuntu Mono", monospace;
+@import url("https://fonts.googleapis.com/css2?family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap");
+html {
+  font-family: "Ubuntu Mono", monospace;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
 }
 
 *,
@@ -33,7 +41,6 @@ h1 {
 .color-grid-scroll {
   width: 100%;
   overflow-x: auto;
-  padding: 4vh 0;
 
   /* Adds smooth touch scrolling on older iOS */
   -webkit-overflow-scrolling: touch;
@@ -41,19 +48,22 @@ h1 {
 
 #color-grid {
   display: grid;
-  grid-template-columns: repeat(7, minmax(160px, 1fr));
+  grid-template-columns: repeat(7, 160px);
   gap: 12px;
- 
-  width: max-content;
-  min-width: 100%;
+
+  width: min(90vw, 1200px);
+  padding-block: 3vh;
+
   margin-inline: auto;
-  padding-inline: 12px;
+  overflow-x: auto;
+
+  -webkit-overflow-scrolling: touch;
 }
 
 .color-column {
   display: grid;
-  grid-template-rows: repeat(20, minmax(70px, auto));
-  gap: 12px;
+  grid-template-rows: repeat(20, minmax(32px, auto));
+  gap: 7px;
 }
 
 .color-box {
@@ -61,19 +71,19 @@ h1 {
   align-items: center;
   justify-content: center;
 
-  border: 1px solid rgb(0 0 0 / 20%);
+  border: none;
   border-radius: 8px;
   text-align: center;
 
-  /*Variables to be finetuned on mobile testing*/
   width: 100%;
   min-width: 150px;
-  min-height: 70px;
-  padding: 12px;
-
+  min-height: 32px;
+  padding: 4px 8px;
+  
   cursor: pointer; 
   font: inherit;
   font-weight: 400;
+  line-height: 1; 
 
   transition:
     transform 0.15s ease,
@@ -97,11 +107,5 @@ h1 {
 @media (max-width: 500px) {
   #color-grid {
     grid-template-columns: repeat(7, 140px);
-  }
-
-  .color-box {
-    min-width: 140px;
-    min-height: 60px;
-    padding: 8px;
   }
 }

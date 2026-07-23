@@ -168,7 +168,7 @@ for (const group of colorColumns) {
     button.className = "color-box";
     button.type = "button";
     button.dataset.color = color;
-    button.textContent = color;
+    button.textContent = color.toUpperCase();
     button.style.backgroundColor = color;
     button.setAttribute("aria-pressed", "false");
 
