@@ -1,0 +1,73 @@
+/*TODO: Divide into multiple files for better organization */
+:root {
+    --ubuntu-font: "Ubuntu Mono", monospace;
+}
+
+*,
+*::before, 
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+h1, #credit {
+  font-family: var(--ubuntu-font);
+  text-align: center;
+}
+
+h1 {
+  margin: 0 0 1vh 0;
+  padding-top: 2vh;
+}
+
+#credit {
+  font-size: 0.8rem;
+}
+
+#color-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 12px;
+  padding: 4vh 2vw;
+  width: min(80vw, 1200px); 
+  margin-inline: auto;
+}
+
+.color-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+
+  padding: 12px;
+  border-radius: 8px;
+  text-align: center;
+
+  /*Variables to be finetuned on mobile testing*/
+  min-height: 40px;
+  min-width: 120px; 
+  width: 100%;
+
+  cursor: pointer; 
+}
+
+.color-box:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgb(0 0 0 / 20%);
+}
+
+.color-box:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+/*Variables to be finetuned on mobile testing*/
+@media only screen and (max-width: 500px) {
+  .color-box {
+    min-height: 70px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+  }
+}
