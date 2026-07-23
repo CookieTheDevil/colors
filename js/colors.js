@@ -178,11 +178,7 @@ for (const group of colorColumns) {
   colorGrid.appendChild(column);
 }
 
-colorGrid.addEventListener("click", (event) => {
-  const selectedButton  = event.target.closest(".color-box");
-
-  if (!selectedButton || !colorGrid.contains(selectedButton)) return;
-
+function selectColor(button) {
   const previousButton = colorGrid.querySelector(".color-box.selected");
 
   if (previousButton) {
@@ -190,8 +186,26 @@ colorGrid.addEventListener("click", (event) => {
     previousButton.setAttribute("aria-pressed", "false");
   }
 
-  selectedButton.classList.add("selected");
-  selectedButton.setAttribute("aria-pressed", "true");
+  button.classList.add("selected");
+  button.setAttribute("aria-pressed", "true");
 
-  mainObject.style.backgroundColor = selectedButton.dataset.color;
+  mainObject.style.backgroundColor = button.dataset.color;
+}
+
+colorGrid.addEventListener("click", (event) => {
+  const selectedButton = event.target.closest(".color-box");
+
+  if (!selectedButton || !colorGrid.contains(selectedButton)) {
+    return;
+  }
+
+  selectColor(selectedButton);
 });
+
+// Select a random color button on page load
+const colorButtons = colorGrid.querySelectorAll(".color-box");
+
+const randomIndex = Math.floor(Math.random() * colorButtons.length);
+const randomButton = colorButtons[randomIndex];
+
+selectColor(randomButton);
