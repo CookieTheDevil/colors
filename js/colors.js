@@ -1,14 +1,186 @@
-document.querySelectorAll(".color-box").forEach((button) => {
-  button.style.backgroundColor = button.dataset.color;
-});
+const colorColumns = [
+  [
+    "white",
+    "whitesmoke",
+    "snow",
+    "seashell",
+    "linen",
+    "oldlace",
+    "floralwhite",
+    "cornsilk",
+    "ivory",
+    "beige",
+    "lightyellow",
+    "lightgoldenrodyellow",
+    "honeydew",
+    "mintcream",
+    "azure",
+    "lightcyan",
+    "aliceblue",
+    "ghostwhite",
+    "lavender",
+    "lavenderblush"
+  ],
+  [
+    "gainsboro",
+    "lightgray",
+    "mistyrose",
+    "peachpuff",
+    "bisque",
+    "antiquewhite",
+    "navajowhite",
+    "blanchedalmond",
+    "papayawhip",
+    "moccasin",
+    "wheat",
+    "lemonchiffon",
+    "palegoldenrod",
+    "palegreen",
+    "aquamarine",
+    "paleturquoise",
+    "powderblue",
+    "lightblue",
+    "pink",
+    "lightpink"
+  ],
+  [
+    "silver",
+    "lightcoral",
+    "salmon",
+    "tomato",
+    "darksalmon",
+    "coral",
+    "lightsalmon",
+    "sandybrown",
+    "burlywood",
+    "tan",
+    "khaki",
+    "greenyellow",
+    "lightgreen",
+    "skyblue",
+    "lightskyblue",
+    "lightsteelblue",
+    "thistle",
+    "plum",
+    "violet",
+    "hotpink"
+  ],
+  [
+    "darkgray",
+    "rosybrown",
+    "orangered",
+    "darkorange",
+    "orange",
+    "gold",
+    "darkkhaki",
+    "yellow",
+    "yellowgreen",
+    "chartreuse",
+    "lawngreen",
+    "darkseagreen",
+    "mediumaquamarine",
+    "turquoise",
+    "mediumturquoise",
+    "cornflowerblue",
+    "mediumslateblue",
+    "mediumpurple",
+    "orchid",
+    "palevioletred"
+  ],
+  [
+    "gray",
+    "indianred",
+    "chocolate",
+    "peru",
+    "goldenrod",
+    "limegreen",
+    "lime",
+    "mediumseagreen",
+    "springgreen",
+    "mediumspringgreen",
+    "aqua",
+    "cyan",
+    "cadetblue",
+    "dodgerblue",
+    "lightslategray",
+    "slategray",
+    "royalblue",
+    "slateblue",
+    "mediumorchid",
+    "deeppink"
+  ],
+  [
+    "dimgray",
+    "red",
+    "brown",
+    "firebrick",
+    "sienna",
+    "saddlebrown",
+    "darkgoldenrod",
+    "olivedrab",
+    "seagreen",
+    "lightseagreen",
+    "darkturquoise",
+    "deepskyblue",
+    "steelblue",
+    "blue",
+    "blueviolet",
+    "darkorchid",
+    "darkviolet",
+    "magenta",
+    "mediumvioletred",
+    "crimson"
+  ],
+  [
+    "black",
+    "maroon",
+    "darkred",
+    "olive",
+    "darkolivegreen",
+    "darkgreen",
+    "green",
+    "forestgreen",
+    "darkslategray",
+    "teal",
+    "darkcyan",
+    "midnightblue",
+    "navy",
+    "darkblue",
+    "mediumblue",
+    "darkslateblue",
+    "rebeccapurple",
+    "indigo",
+    "purple",
+    "darkmagenta"
+  ]
+];
 
-const colorGrid = document.getElementById('color-grid');
-const mainObject = document.getElementById('main-object');
+const colorGrid = document.getElementById("color-grid");
+const mainObject = document.getElementById("main-object");
 
-colorGrid.addEventListener('click', (event) => {
-  const button = event.target.closest('.color-box');
-  
-  if (!button) return; // Exit if the clicked element is not a color box
+for (const group of colorColumns) {
+  const column = document.createElement("div");
+  column.className = "color-column";
 
-  mainObject.style.backgroundColor = button.dataset.color;
+  for (const color of group) {
+    const button = document.createElement("button");
+
+    button.className = "color-box";
+    button.type = "button";
+    button.dataset.color = color;
+    button.textContent = color;
+    button.style.backgroundColor = color;
+
+    column.appendChild(button);
+  }
+
+  colorGrid.appendChild(column);
+}
+
+colorGrid.addEventListener("click", (event) => {
+  const selectedButton  = event.target.closest(".color-box");
+
+  if (!selectedButton || !colorGrid.contains(selectedButton)) return;
+
+  mainObject.style.backgroundColor = selectedButton.dataset.color;
 });
